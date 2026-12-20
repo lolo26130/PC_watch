@@ -54,6 +54,21 @@ def test_service_and_auth():
     assert "link_down" in ids
 
 
+def test_nvidia_error_word_boundary():
+    rules = _rules()
+    # rgmii-txid contient "xid" : ne doit pas déclencher la règle NVIDIA
+    benign = match_logs(
+        [LogLine(message="meson8b-dwmac ff3f0000.ethernet eth0: configuring for phy/rgmii-txid link mode")],
+        rules,
+    )
+    assert not any(f.id == "nvidia_error" for f in benign)
+    real = match_logs(
+        [LogLine(message="NVRM: Xid (PCI:0000:01:00): 79, GPU has fallen off the bus.")],
+        rules,
+    )
+    assert any(f.id == "nvidia_error" for f in real)
+
+
 def test_score_and_verdict():
     findings = match_logs(
         [LogLine(message="kernel panic - not syncing")],

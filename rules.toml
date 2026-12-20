@@ -426,13 +426,13 @@ commands = ["snap list 2>/dev/null", "journalctl -u snapd -b -p warning | tail -
 id = "nvidia_error"
 area = "kernel"
 severity = "warning"
-pattern = '(?i)(NVRM|Xid|nvidia.*(?:error|failed))'
+pattern = '(?i)(\bNVRM\b|\bXid\b|nvidia.*(?:error|failed))'
 title = "Erreur pilote NVIDIA"
 simple = "Le pilote NVIDIA a signalé une erreur."
 normal = "Le pilote NVIDIA a signalé une erreur (NVRM/Xid). L'affichage ou le calcul GPU peut être instable."
 expert = "Motif nvidia_error. Vérifier nvidia-smi, le pilote et les Xid."
 advice = "Mettez à jour le pilote et surveillez les Xid."
-commands = ["nvidia-smi 2>/dev/null", "journalctl -k -b | grep -i -E 'NVRM|Xid|nvidia' | tail -30"]
+commands = ["nvidia-smi 2>/dev/null", "journalctl -k -b | grep -i -E 'NVRM|\\bXid\\b|nvidia' | tail -30"]
 
 [[rules]]
 id = "disk_timeout"
